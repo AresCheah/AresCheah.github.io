@@ -99,19 +99,6 @@ main.page-view { padding-top: var(--nav-h); min-height: 100vh; }
 .btn.light { background: #fff; color: var(--ink); border-color: var(--line); }
 .btn.light:hover { background: var(--surface); box-shadow: none; }
 
-/* ---------- highlights video (autoplays under the title band) */
-.hl { padding-block: 34px 8px; }
-.hl-frame { margin: 0 auto; width: min(820px, 100%); border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid var(--line); box-shadow: 0 18px 44px rgba(26, 52, 48, 0.13); }
-.hl-frame video { width: 100%; aspect-ratio: 4 / 3; }
-.steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
-.steps button { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line); background: #fff;
-  color: var(--muted); font: 400 15px/1 var(--body); cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
-.steps button i { width: 9px; height: 9px; border-radius: 50%; background: var(--dot); flex: none; }
-.steps button:hover { color: var(--ink); border-color: #b9c6c3; }
-.steps button[aria-pressed="true"] { color: var(--ink); border-color: var(--dot); background: color-mix(in srgb, var(--dot) 10%, #fff); }
-.steps button::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: calc(var(--p, 0) * 100%); background: var(--dot); opacity: 0; }
-.steps button[aria-pressed="true"]::after { opacity: 1; }
-
 /* ---------- home sections */
 .section { padding-block: 40px; }
 .section h2, .section-title { font-size: clamp(24px, 2.8vw, 30px); padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
@@ -130,18 +117,6 @@ main.page-view { padding-top: var(--nav-h); min-height: 100vh; }
 .stat p { color: var(--muted); font-size: 15px; line-height: 1.55; }
 .stat p b { color: var(--ink); font-variant-numeric: tabular-nums; }
 @media (max-width: 760px) { .stats { grid-template-columns: 1fr; } }
-.split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: center; }
-@media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
-.console-teaser { position: relative; display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 12px 30px rgba(26, 52, 48, 0.10); }
-.console-teaser img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .6s var(--ease); }
-.console-teaser:hover { text-decoration: none; }
-.console-teaser:hover img { transform: scale(1.02); }
-.console-teaser .chip { position: absolute; left: 14px; bottom: 14px; }
-.ops { list-style: none; padding: 0; margin: 14px 0 22px; display: grid; gap: 8px; }
-.ops li { display: grid; grid-template-columns: 104px 1fr; gap: 12px; color: var(--text); font-size: 16px; line-height: 1.5; }
-.ops li b { color: var(--ink); font-weight: 700; }
-.chip { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.95); color: #1f2428; font: 600 13px/1 var(--ui); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
-.chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--dot, #fa9628); }
 .bib { position: relative; background: #f6f8fa; border: 1px solid var(--line); border-radius: 10px; }
 .bib pre { margin: 0; padding: 20px 22px; overflow-x: auto; font: 400 13.5px/1.7 var(--mono); color: #33393f; }
 .bib .copy { position: absolute; top: 10px; right: 10px; height: 32px; padding: 0 12px; font-size: 14px; }
@@ -158,15 +133,19 @@ main.page-view { padding-top: var(--nav-h); min-height: 100vh; }
 .chapters button:hover { color: var(--ink); border-color: #b9c6c3; }
 .chapters button span { font-family: var(--mono); font-size: 12px; color: var(--faint); margin-right: 6px; }
 
-/* ---------- console */
-.console-page { padding-block: 28px 56px; display: grid; gap: 16px; }
+/* ---------- interactive demo (on Home, the house straight under the title band, its text below) */
+.demo { padding-block: 28px 8px; display: grid; gap: 16px; }
 .console-strip { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 28px; }
-.console-strip h1 { font-size: clamp(24px, 3vw, 32px); margin-top: 8px; }
+.console-strip h2 { font-size: clamp(22px, 2.6vw, 28px); margin-top: 8px; }
 .console-strip p { color: var(--text); max-width: 66ch; margin-top: 8px; }
 .console { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line);
   background: radial-gradient(120% 120% at 50% 0%, #f7faf9 0%, #e4ebe9 75%); height: min(72vh, 720px); min-height: 420px; touch-action: none; box-shadow: 0 18px 44px rgba(26, 52, 48, 0.12); }
 .console canvas { width: 100%; height: 100%; cursor: grab; }
 .console.is-dragging canvas { cursor: grabbing; }
+.console:focus { outline: none; }
+.console:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 14px; }
+/* a phone: leave page above and below the house to scroll by */
+@media (max-width: 640px) { .console { height: min(62vh, 520px); min-height: 360px; } }
 .console-bar { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; border-radius: 14px; background: rgba(255, 255, 255, 0.97);
   box-shadow: 0 10px 30px rgba(20, 40, 40, 0.18); max-width: calc(100% - 24px); overflow-x: auto; }
 .console-bar button { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 13px; border: 0; border-radius: 10px; background: transparent; color: #1a2130;
@@ -242,8 +221,7 @@ td.na { color: var(--faint); }
 .site-footer { border-top: 1px solid var(--line-soft); padding: 26px 16px 40px; color: var(--faint); font-size: 14px; text-align: center; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 .promo-stage { --wrap: min(1040px, 100% - 32px); }
-.console-page { --wrap: min(1180px, 100% - 32px); }
-.step-cap { text-align: center; color: var(--ink); font-size: 17px; margin-top: 12px; min-height: 1.7em; }
+.demo { --wrap: min(1180px, 100% - 32px); }
 </style>
 <script type="importmap">
 {"imports": {"three": "./assets/vendor/three.module.js", "three/addons/": "./assets/vendor/addons/", "spark": "./assets/vendor/spark.module.js"}}
@@ -255,7 +233,6 @@ td.na { color: var(--faint); }
   <nav class="site-nav-links" aria-label="Pages">
     <a href="#home" data-view="home">Home</a>
     <a href="#promo-video" data-view="promo-video">Promo Video</a>
-    <a href="#console" data-view="console">Interactive Demo</a>
     <a href="#technical-details" data-view="technical-details">Technical Details</a>
   </nav>
   <div class="site-nav-side">
@@ -293,29 +270,42 @@ td.na { color: var(--faint); }
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/></svg>Models</a>
         <a class="btn" href="#promo-video">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.7v14.6a1 1 0 0 0 1.52.85l11.8-7.3a1 1 0 0 0 0-1.7L8.52 3.85A1 1 0 0 0 7 4.7z"/></svg>Video</a>
-        <a class="btn" href="#console">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>Interactive Demo</a>
       </div>
     </div>
   </header>
 
-  <section class="hl" aria-label="Results">
-    <div class="wrap">
-      <div class="hl-frame">
-        <video id="hl" autoplay muted loop playsinline preload="auto" poster="assets/video/highlights.jpg?v=3" aria-label="UniGaussianGPT labeling every Gaussian, selecting objects, completing a partial house, removing furniture, and generating a house token by token">
-          <source src="assets/video/highlights.mp4?v=3" type="video/mp4">
-        </video>
+  <section class="wrap demo" aria-label="Interactive demo">
+    <div class="console" id="consoleRoot" tabindex="0" aria-label="Interactive demo: click the house to use the keys and the wheel">
+      <canvas aria-label="3D view of the house from above. Drag to turn it, click it and scroll to zoom, click a piece of furniture to color it by its class."></canvas>
+      <div class="console-tags" data-tags></div>
+      <div class="console-load">Loading the house</div>
+      <ul class="console-legend" data-legend hidden></ul>
+      <p class="console-status" data-status aria-live="polite"></p>
+      <div class="console-bar" role="toolbar" aria-label="Console">
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" data-view="rgb" aria-pressed="true">RGB</button>
+          <button type="button" data-view="sem" aria-pressed="false">3D Semantics</button>
+        </div>
+        <span class="sep" aria-hidden="true"></span>
+        <button type="button" data-act="left" disabled title="Turn left (Q)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Turn</button>
+        <button type="button" data-act="right" disabled title="Turn right (E)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Turn</button>
+        <button type="button" data-act="copy" disabled title="Duplicate (C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Duplicate</button>
+        <button type="button" data-act="remove" disabled title="Remove (X)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M5 7l1 13a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-13"/><path d="M9 7V4h6v3"/></svg>Remove</button>
+        <span class="sep" aria-hidden="true"></span>
+        <button type="button" data-act="reset" title="Reset the house"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
       </div>
-      <div class="steps" role="group" aria-label="Jump to">
-        <button type="button" data-t="0" data-cap="One click labels every Gaussian with its class" style="--dot: var(--c-sofa)"><i></i>3D semantics</button>
-        <button type="button" data-t="6.4" data-cap="Click an object: its Gaussians are selected in 3D" style="--dot: var(--c-chair)"><i></i>Select</button>
-        <button type="button" data-t="13.05" data-cap="Given part of a house, the model writes the rest" style="--dot: var(--c-table)"><i></i>Complete</button>
-        <button type="button" data-t="17.8" data-cap="Every object comes out whole, its underside included" style="--dot: var(--c-decor)"><i></i>Whole objects</button>
-        <button type="button" data-t="23.05" data-cap="Take the furniture out: the floor underneath is complete" style="--dot: var(--c-stool)"><i></i>Edit</button>
-        <button type="button" data-t="28.6" data-cap="Generate a house, token by token" style="--dot: var(--c-cabinet)"><i></i>Generate</button>
-      </div>
-      <p class="step-cap" data-step-cap aria-live="polite"></p>
     </div>
+    <div class="console-strip">
+      <div>
+        <span class="eyebrow">Interactive demo</span>
+        <h2>A house generated by UniGaussianGPT, in your browser</h2>
+        <p>The living and dining room from the promo video, seen from above without its ceiling: 0.85M Gaussians, each with the class UniGaussianGPT predicted. Every piece of furniture is a separate, complete piece with its label: the sofa, the armchairs, the dining table and its chairs, the side tables, the stools, the plants.</p>
+      </div>
+      <div class="keys" aria-label="Controls">
+        <span>drag: turn</span><span>right-drag / Shift: slide</span><span>click, then wheel: zoom</span><span><kbd>Q</kbd><kbd>E</kbd>turn the piece</span><span><kbd>C</kbd>copy</span><span><kbd>X</kbd>remove</span><span><kbd>T</kbd>semantics</span>
+      </div>
+    </div>
+    <p class="console-foot">Drag to turn the house, right-drag or Shift-drag to slide it, pinch to zoom, or click the house and scroll. Click a piece of furniture or its label to color it by the class the model predicted (click again to take it off); then drag it, turn it, copy it or remove it: the floor under every piece is complete. The classes and the pieces are the model's output; the house was generated by UniGaussianGPT and closed and furnished for the video with pieces it generated. Rendered in your browser with <a href="https://sparkjs.dev" target="_blank" rel="noopener">Spark</a>.</p>
   </section>
 
   <section class="section">
@@ -332,28 +322,6 @@ td.na { color: var(--faint); }
         <div class="stat" style="--dot: var(--c-sofa)"><span class="k">3D semantic mIoU</span><span class="v">0.578</span><p>On 480 held-out 4&nbsp;m chunks of 3D-FRONT. The strongest baseline, SceneSplat, reaches <b>0.385</b>; all baselines are fine-tuned on our data.</p></div>
         <div class="stat" style="--dot: var(--c-cabinet)"><span class="k">Layout FID, unconditional</span><span class="v">68.36</span><p>Top-down depth of generated scenes. WorldGrow <b>97.08</b>, GaussianGPT <b>104.03</b>; lower is better.</p></div>
         <div class="stat" style="--dot: var(--c-table)"><span class="k">Hidden Gaussians retained</span><span class="v">92.96%</span><p>Occluded surfaces that survive tokenization with opacity above 0.15, against <b>83.32%</b> for the GaussianGPT tokenizer.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <h2>Interactive Demo</h2>
-      <div class="split">
-        <a class="console-teaser" href="#console" aria-label="Open the interactive demo">
-          <img src="assets/console/poster.jpg" alt="A house generated by UniGaussianGPT, seen from above in the interactive demo, with the class of every piece of furniture labeled." loading="lazy">
-          <span class="chip" style="--dot: var(--c-sofa)"><i></i>Open the demo</span>
-        </a>
-        <div>
-          <p>A house generated by UniGaussianGPT, as 3D Gaussians in your browser.</p>
-          <ul class="ops">
-            <li><b>Orbit</b>Drag to turn the house around, scroll to zoom.</li>
-            <li><b>Labels</b>Every piece of furniture shows the class the model predicted.</li>
-            <li><b>Semantics</b>Click a piece to color it by its class, or switch the whole house.</li>
-            <li><b>Edit</b>Move, turn, copy or remove a piece: the floor under it is complete.</li>
-          </ul>
-          <a class="btn" href="#console">Open the demo</a>
-        </div>
       </div>
     </div>
   </section>
@@ -396,43 +364,6 @@ td.na { color: var(--faint); }
       <button type="button" data-t="56.9"><span>0:56</span>Complete objects</button>
       <button type="button" data-t="63.3"><span>1:03</span>Clear the room</button>
     </div>
-  </div>
-</main>
-
-<!-- ================================================================= CONSOLE -->
-<main id="console" class="page-view" hidden>
-  <div class="wrap console-page">
-    <div class="console-strip">
-      <div>
-        <span class="eyebrow">Interactive demo</span>
-        <h1>A house generated by UniGaussianGPT, in your browser</h1>
-        <p>The living and dining room from the promo video, seen from above without its ceiling: 0.85M Gaussians, each with the class UniGaussianGPT predicted. Every piece of furniture is a separate, complete piece with its label: the sofa, the armchairs, the dining table and its chairs, the side tables, the stools, the plants.</p>
-      </div>
-      <div class="keys" aria-label="Controls">
-        <span>drag: turn</span><span>right-drag / Shift: slide</span><span>wheel: zoom</span><span><kbd>Q</kbd><kbd>E</kbd>turn the piece</span><span><kbd>C</kbd>copy</span><span><kbd>X</kbd>remove</span><span><kbd>T</kbd>semantics</span>
-      </div>
-    </div>
-    <div class="console" id="consoleRoot">
-      <canvas aria-label="3D view of the house from above. Drag to turn it, scroll to zoom, click a piece of furniture to color it by its class."></canvas>
-      <div class="console-tags" data-tags></div>
-      <div class="console-load">Loading the house</div>
-      <ul class="console-legend" data-legend hidden></ul>
-      <p class="console-status" data-status aria-live="polite"></p>
-      <div class="console-bar" role="toolbar" aria-label="Console">
-        <div class="seg" role="group" aria-label="View">
-          <button type="button" data-view="rgb" aria-pressed="true">RGB</button>
-          <button type="button" data-view="sem" aria-pressed="false">3D Semantics</button>
-        </div>
-        <span class="sep" aria-hidden="true"></span>
-        <button type="button" data-act="left" disabled title="Turn left (Q)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Turn</button>
-        <button type="button" data-act="right" disabled title="Turn right (E)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Turn</button>
-        <button type="button" data-act="copy" disabled title="Duplicate (C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Duplicate</button>
-        <button type="button" data-act="remove" disabled title="Remove (X)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M5 7l1 13a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-13"/><path d="M9 7V4h6v3"/></svg>Remove</button>
-        <span class="sep" aria-hidden="true"></span>
-        <button type="button" data-act="reset" title="Reset the house"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
-      </div>
-    </div>
-    <p class="console-foot">Drag to turn the house, right-drag or Shift-drag to slide it, scroll or pinch to zoom. Click a piece of furniture or its label to color it by the class the model predicted (click again to take it off); then drag it, turn it, copy it or remove it: the floor under every piece is complete. The classes and the pieces are the model's output; the house was generated by UniGaussianGPT and closed and furnished for the video with pieces it generated. Rendered in your browser with <a href="https://sparkjs.dev" target="_blank" rel="noopener">Spark</a>.</p>
   </div>
 </main>
 
@@ -614,18 +545,22 @@ td.na { color: var(--faint); }
 <script src="assets/vendor/katex/contrib/auto-render.min.js"></script>
 <script src="assets/site.js"></script>
 <script type="module">
+  // the interactive demo, at the top of Home: start it (and fetch the house) once it is near the screen
   import { initConsole } from "./assets/console/console.js";
+  const root = document.getElementById("consoleRoot");
   let started = false;
-  window.addEventListener("view:shown", (e) => {
-    if (e.detail !== "console" || started) return;
+  function start() {
+    if (started) return;
     started = true;
-    const root = document.getElementById("consoleRoot");
     initConsole(root, "./assets/console/").then((h) => { window.__console = h; }).catch((err) => {
       root.querySelector(".console-load").textContent = "The 3D view could not start: " + (err && err.message ? err.message : err) + ". It needs WebGL 2.";
       console.error(err);
     });
-  });
-  if (location.hash === "#console") window.dispatchEvent(new CustomEvent("view:shown", { detail: "console" }));
+  }
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: "400px 0px" });
+    io.observe(root);
+  } else start();
 </script>
 </body>
 </html>

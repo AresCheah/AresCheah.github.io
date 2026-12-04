@@ -1,7 +1,7 @@
-// Page views (Home / Promo Video / Interactive Console / Technical Details), switched by the URL
-// hash like the ATAS page; equations; copy button; video chapters.
+// Page views (Home, with the interactive demo at its top / Promo Video / Technical Details), switched
+// by the URL hash like the ATAS page; equations; copy button; video chapters.
 (function () {
-  const views = ["home", "promo-video", "console", "technical-details"];
+  const views = ["home", "promo-video", "technical-details"];
   const sectionOf = {};          // in-page anchors of the technical page open that view first
   document.querySelectorAll("#technical-details [id]").forEach((el) => { sectionOf[el.id] = "technical-details"; });
   document.querySelectorAll("#home [id]").forEach((el) => { sectionOf[el.id] = "home"; });
@@ -18,8 +18,6 @@
       });
       const promo = document.getElementById("promo");
       if (promo && view !== "promo-video") promo.pause();
-      const hero = document.getElementById("hl");
-      if (hero) { if (view === "home") hero.play().catch(() => {}); else hero.pause(); }
       current = view;
       window.dispatchEvent(new CustomEvent("view:shown", { detail: view }));
     }
@@ -68,30 +66,4 @@
     promo.currentTime = Number(b.dataset.t);
     promo.play().catch(() => {});
   }));
-  // the highlights video under the title band: the step for the current time is lit, with its
-  // progress, and its sentence shown; a step jumps to its part
-  const hl = document.getElementById("hl");
-  const steps = [...document.querySelectorAll(".steps [data-t]")];
-  const cap = document.querySelector("[data-step-cap]");
-  if (hl && steps.length) {
-    const t0 = steps.map((b) => Number(b.dataset.t));
-    let lit = -1;
-    const tick = () => {
-      const d = hl.duration || 0, t = hl.currentTime;
-      let i = 0;
-      while (i + 1 < t0.length && t >= t0[i + 1]) i++;
-      const end = i + 1 < t0.length ? t0[i + 1] : d;
-      if (i !== lit) {
-        steps.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
-        if (cap) cap.textContent = steps[i].dataset.cap;
-        lit = i;
-      }
-      steps[i].style.setProperty("--p", end > t0[i] ? Math.min(1, (t - t0[i]) / (end - t0[i])).toFixed(3) : 0);
-      if (!hl.paused) requestAnimationFrame(tick);
-    };
-    hl.addEventListener("play", () => requestAnimationFrame(tick));
-    hl.addEventListener("seeked", tick);
-    steps.forEach((b) => b.addEventListener("click", () => { hl.currentTime = Number(b.dataset.t) + 0.01; hl.play().catch(() => {}); }));
-    tick();
-  }
 })();

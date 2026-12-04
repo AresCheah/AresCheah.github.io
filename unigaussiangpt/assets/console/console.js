@@ -269,7 +269,7 @@ export async function initConsole(root, base) {
     if (o) {
       say(`${nice(o.g.meta.cls)[0].toUpperCase() + nice(o.g.meta.cls).slice(1)}: a separate, complete piece. Drag it to move it, Q / E turn it, C copies it, X removes it.`);
     } else {
-      say("Drag to turn the house, scroll to zoom. Click a piece of furniture or its label to color it by its class.");
+      say("Drag to turn the house, click it and scroll to zoom. Click a piece of furniture or its label to color it by its class.");
     }
     paint();
   }
@@ -379,6 +379,13 @@ export async function initConsole(root, base) {
   const SWAY = THREE.MathUtils.degToRad(9);
   function stopSpin() { spin = false; }
 
+  // ---- the demo sits at the top of Home, in a page that scrolls: the keys and the wheel act on it
+  // once it has been clicked (a click focuses the root, tabindex=0), and it draws only while it is
+  // on screen
+  const engaged = () => root.contains(document.activeElement);
+  let onScreen = true;
+  if ("IntersectionObserver" in window) new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; }).observe(root);
+
   // ---- pointers: drag the active piece over the floor; drag anywhere else to turn the house
   // (right button, Shift, or two fingers: slide it; the wheel or a pinch: zoom)
   const pts = new Map();
@@ -459,6 +466,8 @@ export async function initConsole(root, base) {
   canvas.addEventListener("pointerup", endPointer);
   canvas.addEventListener("pointercancel", (e) => { pts.delete(e.pointerId); drag = null; orbit = null; pinch = null; downAt = null; root.classList.remove("is-dragging"); });
   canvas.addEventListener("wheel", (e) => {
+    // before a click the wheel scrolls the page; a trackpad pinch (ctrl + wheel) always zooms
+    if (!e.ctrlKey && !engaged()) return;
     e.preventDefault();
     stopSpin();
     view.dist *= Math.exp(THREE.MathUtils.clamp(e.deltaY, -120, 120) * 0.0016);
@@ -548,10 +557,10 @@ export async function initConsole(root, base) {
   root.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => setSemantic(b.dataset.view === "sem")));
 
   // ---- keyboard: arrows turn the house, + / - zoom; single presses act on the active piece
-  const active_ = () => root.isConnected && !root.closest("[hidden]");
+  const shown_ = () => root.isConnected && !root.closest("[hidden]") && onScreen;
   const held = new Set();
   window.addEventListener("keydown", (e) => {
-    if (!active_() || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!engaged() || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.closest && e.target.closest("input, textarea, select")) return;
     if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Equal", "Minus", "NumpadAdd", "NumpadSubtract"].includes(e.code)) {
       held.add(e.code); stopSpin(); e.preventDefault(); return;
@@ -624,7 +633,7 @@ export async function initConsole(root, base) {
   const slow = [];             // frame times while supersampled: median over 1/30 s drops it, once
   renderer.setAnimationLoop(() => {
     const dt0 = clock.getDelta(), dt = Math.min(dt0, 0.1);
-    if (!active_()) return;
+    if (!shown_()) return;
     if (renderer.getPixelRatio() > dpr && dt0 < 1 && slow.push(dt0) >= 90) {
       slow.sort((p, q) => p - q);
       if (slow[45] > 1 / 30) renderer.setPixelRatio(dpr);
