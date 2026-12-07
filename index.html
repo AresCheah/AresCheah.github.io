@@ -123,6 +123,11 @@
                 <td style="padding:0px 2.5%;width:100%;vertical-align:middle">
                   <heading>News</heading>
                   <ul id="news-list" class="news-list" data-visible-count="6">
+                    <li>[2026/12] Our paper <a href="https://aresxie.top/unigaussiangpt/" target="_blank">UniGaussianGPT</a>
+                      on unified autoregressive understanding and generation of composable 3D Gaussian scenes is
+                      released.</li>
+                    <li>[2026/12] Our paper <a href="https://lixin.ai/PhysVideo/" target="_blank">PhysVideo</a> on a
+                      video generation agent that measures its own physics is released.</li>
                     <li>[2026/11] Our paper <a href="https://allocflow.github.io/" target="_blank">AllocFlow</a> on
                       end-to-end portfolio trading with flow matching is released.</li>
                     <li>[2026/11] 💼 I joined <a href="https://www.worldquant.com/" target="_blank">WorldQuant</a> as a
@@ -158,6 +163,38 @@
                   <p>
                     <span>&#42;</span> <em>Equal contribution</em> &nbsp;/&nbsp; <span>&#8224;</span>
                     <em>Corresponding author</em>
+                  </p>
+                </td>
+              </tr>
+
+              <tr class="paper-row" bgcolor="#ffffdc">
+                <td style="padding:20px;width:30%;vertical-align:middle">
+                  <img class="paper-img" src="images/unigaussiangpt.jpg" alt="UniGaussianGPT overview">
+                </td>
+                <td style="padding:20px;width:70%;vertical-align:middle">
+                  <a href="https://aresxie.top/unigaussiangpt/" target="_blank">
+                    <papertitle>UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D
+                      Gaussian Scenes
+                    </papertitle>
+                  </a>
+                  <br>
+                  <a class="a2" href="./"><strong>Yuchen Xie</strong></a><span>&#42;</span>,
+                  <a class="a2" href="https://lhmd.top/" target="_blank">Weijie Wang</a><span>&#42;</span>,
+                  <a class="a2" href="https://gaozihui.github.io/" target="_blank">Zihui Gao</a>,
+                  <a class="a2" href="https://qihangcao.github.io/" target="_blank">Qihang Cao</a>,
+                  <a class="a2" href="https://scholar.google.com/citations?user=U_FlSxYAAAAJ&hl=en" target="_blank">Jinghao Guo</a>,
+                  <a class="a2" href="https://donydchen.github.io/" target="_blank">Donny Y. Chen</a>,
+                  <a class="a2" href="https://jwbian.net/" target="_blank" style="white-space:nowrap">Jia-Wang Bian</a><span>&#8224;</span>
+                  <br>
+                  <a href="https://arxiv.org/abs/2612.07585" target="_blank">Paper</a>
+                  /
+                  <a href="https://aresxie.top/unigaussiangpt/" target="_blank">Project</a>
+                  <p></p>
+                  <p>
+                    UniGaussianGPT writes a 3D Gaussian scene token by token and labels each part with its category
+                    from the same causal state, without adding tokens. Every object comes out complete and separately
+                    editable, and on 3D-FRONT its semantic mIoU of 0.578 beats the 0.385 of the strongest dedicated
+                    3D segmenter.
                   </p>
                 </td>
               </tr>
@@ -220,6 +257,36 @@
                     USS lets a robot follow a target specified by text, a point, a box or a mask, mapping any of
                     these prompts to egocentric waypoints end to end. Policies trained only in simulation transfer
                     zero-shot to a real humanoid robot across 320 real-world trials.
+                  </p>
+                </td>
+              </tr>
+
+              <tr class="paper-row">
+                <td style="padding:20px;width:30%;vertical-align:middle">
+                  <img class="paper-img" src="images/physvideo.jpg" alt="PhysVideo Figure 1">
+                </td>
+                <td style="padding:20px;width:70%;vertical-align:middle">
+                  <a href="https://lixin.ai/PhysVideo/" target="_blank">
+                    <papertitle>Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics
+                    </papertitle>
+                  </a>
+                  <br>
+                  <a class="a2" href="https://lixin.ai/" target="_blank">Xin Li</a>,
+                  <a class="a2" href="./"><strong>Yuchen Xie</strong></a>,
+                  <a class="a2" href="https://scholar.google.com/citations?user=jVrbKeUAAAAJ" target="_blank">Hao Jiang</a>,
+                  <a class="a2" href="https://github.com/weichow23" target="_blank">Wei Chow</a>,
+                  <a class="a2" href="https://jwbian.net/" target="_blank" style="white-space:nowrap">Jia-Wang Bian</a>,
+                  <a class="a2" href="https://blogs.ntu.edu.sg/chau-yuen/" target="_blank">Chau Yuen</a>
+                  <br>
+                  <a href="https://arxiv.org/abs/2612.03471" target="_blank">Paper</a>
+                  /
+                  <a href="https://lixin.ai/PhysVideo/" target="_blank">Project</a>
+                  <p></p>
+                  <p>
+                    PhysVideo simulates the requested motion, has a video generator render it, then measures
+                    acceleration, period and rebound in the delivered video and repairs whatever disagrees with the
+                    simulation. On 300 unseen rigid-body tasks it passes 86.3%, against 1.6% for text-to-video with a
+                    best-of-eight VLM judge.
                   </p>
                 </td>
               </tr>
